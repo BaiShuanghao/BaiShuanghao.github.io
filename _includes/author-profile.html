@@ -31,6 +31,9 @@
       {% if author.email %}
         <li><a href="mailto:{{ author.email }}"><i class="fas fa-fw fa-envelope" aria-hidden="true"></i> Email</a></li>
       {% endif %}
+      {% if author.xiaohongshu %}
+        <li><a class="author__xiaohongshu" href="{{ author.xiaohongshu }}"><span class="xiaohongshu-icon" aria-hidden="true">小红书</span> 小红书 / Xiaohongshu</a></li>
+      {% endif %}
       {% if author.keybase %}
         <li><a href="https://keybase.io/{{ author.keybase }}"><i class="fas fa-fw fa-key" aria-hidden="true"></i> Keybase</a></li>
       {% endif %}
@@ -123,6 +126,9 @@
 {% endif %}
     </ul>
       <div class="author__urls_sm">
+      {% if author.xiaohongshu %}
+        <a class="author__xiaohongshu" href="{{ author.xiaohongshu }}" aria-label="小红书 / Xiaohongshu"><span class="xiaohongshu-icon" aria-hidden="true">小红书</span></a>
+      {% endif %}
       {% if author.uri %}
         <a href="{{ author.uri }}"><i class="fas fa-fw fa-link" aria-hidden="true"></i></a>
       {% endif %}

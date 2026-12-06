@@ -9,9 +9,13 @@ layout: compress
     {% include head/custom.html %}
   </head>
 
-  <body>
+  <body{% if page.homepage %} class="homepage"{% endif %}>
 
     {% include browser-upgrade.html %}
+    {% if page.homepage %}
+      <canvas id="research-flow" class="research-flow" aria-hidden="true"></canvas>
+      <script src="{{ '/assets/js/research-flow.js' | relative_url }}" defer></script>
+    {% endif %}
     {% include masthead.html %}
 
     <div id="main" role="main">

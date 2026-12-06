@@ -23,7 +23,7 @@ baidu_site_verification  :  # get baidu_site_verification from https://ziyuan.ba
 author:
   name             : "Shuanghao Bai"
   avatar           : "images/avater.jpg"
-  bio              : "Ph.D. student @ Xi'an Jiaotong University"
+  bio              :
   location         : "Xi'an, China"
   employer         :
   pubmed           : 
@@ -38,6 +38,7 @@ author:
   facebook         :
   foursquare       :
   github           : "BaiShuanghao"
+  xiaohongshu      : "https://www.xiaohongshu.com/user/profile/644d380f00000000290164e1"
   google_plus      :
   keybase          :
   instagram        :

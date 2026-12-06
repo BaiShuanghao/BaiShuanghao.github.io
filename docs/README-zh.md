@@ -54,6 +54,17 @@ AcadHomepage
 
 ## 本地调试
 
+Windows PowerShell 用户可在项目目录中直接运行：
+
+```powershell
+bundle install
+bundle exec jekyll serve --host 127.0.0.1
+```
+
+启动后访问 <http://127.0.0.1:4000>，按 `Ctrl+C` 停止。使用 Git Bash 时，也可以运行 `bash run_server.sh`。
+
+如果出现 `TZInfo::DataSourceNotFound` 或 `No source of timezone data could be found`，请确认 `Gemfile` 中包含 Windows 所需的 `tzinfo-data`，并重新运行 `bundle install`。本项目已添加该依赖，保留 `_config.yml` 中的 `Asia/Shanghai` 即可。
+
 1. 使用`git clone`将本项目克隆到本地。
 1. 安装Jekyll的构建环境，包括`Ruby`、`RubyGems`、`GCC`和`Make`。可参考[该教程](https://jekyllrb.com/docs/installation/#requirements)。
 1. 运行 `bash run_server.sh` 来启动Jekyll实时重载服务器。

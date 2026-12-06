@@ -1,4 +1,8 @@
-# ./run_server.sh
+#!/usr/bin/env bash
+set -euo pipefail
+
+# Resolve the project directory even when launched from another directory.
+cd -- "$(dirname -- "${BASH_SOURCE[0]}")"
 
 bundle install
-bundle exec jekyll serve
+exec bundle exec jekyll serve --host 127.0.0.1 "$@"
