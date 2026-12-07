@@ -37,13 +37,16 @@ redirect_from:
   .homepage .xiaohongshu-icon { display: inline-flex; flex: 0 0 26px; justify-content: center; align-items: center; width: 26px; height: 24px; border: 1px solid #bb8e96; border-radius: 2px; color: #954955; font-size: 7px; font-weight: 700; white-space: nowrap; }
   .home-page { --home-ink: #282d30; --home-muted: #596569; --home-blue: #365f68; --home-line: #dce2df; --home-serif: Georgia, "Times New Roman", "Noto Serif SC", "Songti SC", SimSun, serif; --home-mono: "SFMono-Regular", Consolas, "Liberation Mono", monospace; font-size: 19px; line-height: 1.85; overflow-wrap: anywhere; }
   .home-page *, .home-page *::before, .home-page *::after { box-sizing: border-box; }
-  .home-page a { color: var(--home-blue); text-decoration: underline; text-decoration-color: #adbfc0; text-underline-offset: 4px; text-decoration-thickness: 1px; }
+  .home-page a { color: var(--home-blue); text-decoration: underline; text-decoration-color: #adbfc0; text-underline-offset: 4px; text-decoration-thickness: 1px; transition: color 180ms ease, background-color 180ms ease, border-color 180ms ease, text-decoration-color 180ms ease; }
   .home-page a:hover { color: #183f47; text-decoration-color: currentColor; }
   .homepage a:focus-visible, .home-page summary:focus-visible { outline: 2px solid #456f77; outline-offset: 5px; }
   .home-page p, .home-page li { font-size: 1em; }
   .home-page p { margin: 0 0 1em; }
   .home-page h1, .home-page h2, .home-page h3 { color: var(--home-ink); line-height: 1.3; }
   .home-page h2 { margin: 64px 0 28px; padding: 0 0 17px; border-bottom: 1px solid var(--home-line); font-family: var(--home-serif); font-size: 34px; font-weight: 400; letter-spacing: -.025em; }
+  .home-page .section-heading { display: grid; grid-template-columns: 38px minmax(0, 1fr); align-items: baseline; gap: 16px; }
+  .home-page .section-heading::before { display: none; }
+  .home-page .section-number { color: #617d80; font-family: var(--home-mono); font-size: 13px; font-weight: 400; letter-spacing: .08em; font-variant-numeric: tabular-nums; }
   .home-page h3 { margin: 1.5em 0 .8em; font-size: 23px; }
   .home-page [id] { scroll-margin-top: 110px; }
   .page__content .home-page #about-me { margin-top: 0; }
@@ -69,7 +72,8 @@ redirect_from:
   .home-page .recruiting { padding: 26px 30px; border-left: 2px solid #54767a; background: #f2f5f3; }
   .home-page .recruiting-heading { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 16px; }
   .home-page .recruiting-label { margin: 0; color: #526e70; font-family: var(--home-mono); font-size: 14px; font-weight: 400; letter-spacing: .07em; text-transform: uppercase; }
-  .home-page .recruiting-status { color: #596b6c; font-family: var(--home-mono); font-size: 14px; }
+  .home-page .recruiting-status { display: inline-flex; align-items: center; gap: 9px; color: #596b6c; font-family: var(--home-mono); font-size: 14px; }
+  .home-page .recruiting-status::before { content: ""; width: 6px; height: 6px; flex: 0 0 6px; border-radius: 50%; background: #6c8b7d; }
   .home-page .recruiting h2 { margin: 0 0 18px; padding: 0; border: 0; font-family: var(--home-serif); font-weight: 400; font-size: 30px; color: #2c4447; }
   .home-page .recruiting p { font-size: 18px; line-height: 1.85; }
   .home-page .recruiting-chinese { color: #596769; }
@@ -92,8 +96,11 @@ redirect_from:
   .home-page details[open] > summary { margin-bottom: 16px; }
   .home-page .section-note { color: var(--home-muted); font-size: 17px; }
   .home-page .research-paper { display: grid; grid-template-columns: 210px minmax(0, 1fr); gap: 30px; padding: 30px 0; margin: 0; border-bottom: 1px solid var(--home-line); }
-  .home-page .research-paper__image { align-self: start; padding-top: 6px; min-width: 0; }
-  .home-page .research-paper__image img { display: block; width: 100%; height: auto; max-height: 190px; object-fit: contain; border: 1px solid #e1e5e1; border-radius: 2px; }
+  .home-page .research-paper__image { position: relative; display: grid; place-items: center; align-self: start; aspect-ratio: 4 / 3; padding: 12px; margin-top: 6px; min-width: 0; overflow: hidden; border: 1px solid #dce4df; background: #f7f9f7; }
+  .home-page .research-paper__image::before, .home-page .research-paper__image::after { content: ""; position: absolute; width: 9px; height: 9px; pointer-events: none; border-color: #829d9d; border-style: solid; }
+  .home-page .research-paper__image::before { top: 4px; left: 4px; border-width: 1px 0 0 1px; }
+  .home-page .research-paper__image::after { bottom: 4px; right: 4px; border-width: 0 1px 1px 0; }
+  .home-page .research-paper__image img { display: block; width: 100%; height: 100%; min-height: 0; object-fit: contain; }
   .home-page .research-paper__body { min-width: 0; }
   .home-page .research-paper h3 { margin: 10px 0 14px; font-family: var(--home-serif); font-weight: 400; font-size: 25px; letter-spacing: -.02em; }
   .home-page .research-paper p { margin-bottom: 12px; }
@@ -101,14 +108,17 @@ redirect_from:
   .home-page .paper-authors { color: var(--home-muted); font-size: 17px; line-height: 1.75; }
   .home-page .paper-authors strong { color: #304c50; font-weight: 600; }
   .home-page u { text-decoration: none; }
-  .home-page .paper-links { display: flex; flex-wrap: wrap; gap: 20px; }
-  .home-page .paper-links a { padding: 3px 0; font-size: 16px; font-weight: 400; }
+  .home-page .paper-links { display: flex; flex-wrap: wrap; gap: 6px 22px; align-items: center; }
+  .home-page .paper-links a { display: inline-flex; align-items: center; min-height: 32px; padding: 3px 0; font-family: var(--home-mono); font-size: 13px; font-weight: 400; letter-spacing: .02em; }
   .home-page .publication-list { font-size: 18px; }
   .home-page .publication-list > p { padding: 24px 0; margin: 0; border-bottom: 1px solid var(--home-line); }
   .home-page .publication-venue { display: block; margin-bottom: 10px; color: #526f74; font-family: var(--home-mono); font-size: 14px; font-weight: 400; }
   .home-page .experience-list > ul { list-style: none; margin: 0; padding: 0; }
   .home-page .experience-list > ul > li { padding: 0 0 30px 22px; border-left: 1px solid #bfceca; }
   .home-page .experience-list ul ul { margin: 12px 0 0; padding-left: 20px; color: var(--home-muted); font-size: 18px; }
+  .home-page .awards-list { list-style: none; margin: 0; padding: 0; }
+  .home-page .awards-list li { display: grid; grid-template-columns: 7.1em minmax(0, 1fr); gap: 24px; margin: 0; padding: 19px 0; border-bottom: 1px solid var(--home-line); font-size: 18px; line-height: 1.75; }
+  .home-page .awards-list time { color: #536b6e; font-family: var(--home-mono); font-size: 16px; font-variant-numeric: tabular-nums; }
   @media (max-width: 1199px) {
     .homepage #main { grid-template-columns: 200px minmax(0, 1fr); gap: 40px; padding: 42px 28px 72px; }
     .homepage .profile_box { padding-right: 24px; }
@@ -137,16 +147,18 @@ redirect_from:
     .home-page .intro-lead { font-size: 25px; }
     .home-page .intro-actions { gap: 20px; }
     .home-page h2 { font-size: 31px; margin-top: 48px; }
+    .home-page .section-heading { grid-template-columns: 28px minmax(0, 1fr); gap: 12px; }
     .home-page .recruiting { padding: 24px 20px; }
     .home-page .recruiting h2 { font-size: 28px; }
     .home-page .research-paper { grid-template-columns: 1fr; gap: 18px; }
     .home-page .research-paper__image { width: min(100%, 380px); }
-    .home-page .research-paper__image img { max-height: 240px; }
+    .home-page .awards-list li { grid-template-columns: 3.4em minmax(0, 1fr); gap: 16px; font-size: 17px; }
     .home-page .news-list li { grid-template-columns: 1fr; gap: 5px; }
     .home-page .research-topics li { font-size: 14px; }
   }
   @media (prefers-reduced-motion: reduce) {
     .homepage #main, .homepage .masthead { animation: none; }
+    .home-page a { transition: none; }
   }
 </style>
 
@@ -167,7 +179,7 @@ redirect_from:
 
 <div class="intro-biography">
   <p>I am a co-founder of <a href="https://symbiosis-robotics.com/research/dpc/en/">Symbiosis Robotics <span lang="zh-CN">(共生知行)</span></a>, where we develop intelligent “brains” for bipedal humanoid robots. Our long-term vision is to bring humanoid robots into everyday homes and daily life.</p>
-  <p>I received my Ph.D. in Artificial Intelligence from <a href="http://www.aiar.xjtu.edu.cn/">Xi’an Jiaotong University</a>, advised by Prof. <a href="https://gr.xjtu.edu.cn/web/chenbd">Badong Chen</a>. Before that, I received my bachelor’s degree in Automation from <a href="https://www.cqu.edu.cn/">Chongqing University</a> in 2022, under the supervision of Prof. <a href="https://accu.cqu.edu.cn/info/1375/9156.htm">Min Zhao</a>.</p>
+  <p>I received my Ph.D. in Artificial Intelligence from <a href="http://www.aiar.xjtu.edu.cn/">Xi’an Jiaotong University</a> in 2026, advised by Prof. <a href="https://gr.xjtu.edu.cn/web/chenbd">Badong Chen</a>. Before that, I received my bachelor’s degree in Automation from <a href="https://www.cqu.edu.cn/">Chongqing University</a> in 2022, under the supervision of Prof. <a href="https://accu.cqu.edu.cn/info/1375/9156.htm">Min Zhao</a>.</p>
   <ul class="research-topics" aria-label="Research interests">
     <li>Robot Learning</li>
     <li>Vision-Language-Action Models</li>
@@ -182,9 +194,9 @@ redirect_from:
     <span class="recruiting-status">Open positions</span>
   </div>
   <h2 id="open-positions">Join me in advancing robot intelligence.</h2>
-  <p>I will be staying at <strong>Xi’an Jiaotong University as a faculty member</strong>, while also working <strong>part-time with Symbiosis Robotics</strong>.</p>
-  <p>I welcome applications for <strong>university research opportunities and industry internships</strong>, including research assistant (RA) and research intern roles in robot learning, vision-language-action models, and humanoid robotics. If you are excited about research, please send your CV, research interests, and any relevant work, and let me know which opportunity interests you.</p>
-  <p lang="zh-CN" class="recruiting-chinese">我将留任西安交通大学任教，同时兼职参与共生知行。高校科研与企业实习两边都欢迎投递简历，招募 RA、科研实习生，也欢迎所有想做科研的同学联系交流。请发来您的简历、研究兴趣及已有项目或代表作（如有），并注明意向方向。</p>
+  <p>I will be staying at <strong>Xi’an Jiaotong University as a postdoctoral researcher</strong>, while also working <strong>part-time with Symbiosis Robotics</strong>.</p>
+  <p>I welcome applications for <strong>university research opportunities and industry internships</strong>, including research assistant (RA) and research intern roles in robot learning, vision-language-action models, and humanoid robotics. I will provide hands-on, step-by-step research guidance to students. If you are excited about research, please send your CV, research interests, and any relevant work, and let me know which opportunity interests you.</p>
+  <p lang="zh-CN" class="recruiting-chinese">我将留在西安交通大学从事博士后研究，同时兼职参与共生知行。高校科研与企业实习两边都欢迎投递简历，招募 RA、科研实习生，也欢迎所有想做科研的同学联系交流。我会手把手指导学生开展科研。请发来您的简历、研究兴趣及已有项目或代表作（如有），并注明意向方向。</p>
   <div class="recruiting-paths">
     <a class="recruiting-button" href="mailto:{{ site.author.email }}?subject=XJTU%20Research%20-%20RA%20%2F%20Internship">University research · 高校科研</a>
     <a class="recruiting-button" href="mailto:{{ site.author.email }}?subject=Symbiosis%20Robotics%20-%20Industry%20Internship">Industry internship · 企业实习</a>
@@ -192,7 +204,7 @@ redirect_from:
   <a class="recruiting-email" href="mailto:{{ site.author.email }}">{{ site.author.email }}</a>
 </aside>
 
-<h2 id="-news">Recent Highlights</h2>
+<h2 id="-news" class="section-heading"><span class="section-number" aria-hidden="true">01</span><span>Recent Highlights</span></h2>
 <p class="news-hint">Scroll for earlier updates · 向下滚动查看往期动态</p>
 <div class="news-rail" role="region" aria-labelledby="-news" tabindex="0">
   <ul class="news-list">
@@ -220,7 +232,7 @@ redirect_from:
   </ul>
 </div>
 
-<h2 id="-publications">Selected Research</h2>
+<h2 id="-publications" class="section-heading"><span class="section-number" aria-hidden="true">02</span><span>Selected Research</span></h2>
 <p class="section-note">Selected papers and preprints. Full publication records are available on <a href="{{ site.author.googlescholar }}">Google Scholar</a>. * denotes equal contribution.</p>
 
 <article class="research-paper">
@@ -351,7 +363,7 @@ Wanqi Zhou<sup>*</sup>, <strong><u>Shuanghao Bai<sup>*</sup></u></strong>, Danil
 
 <div class="experience-list" markdown="1">
 
-<h2 id="-research-experience">Research Experience</h2>
+<h2 id="-research-experience" class="section-heading"><span class="section-number" aria-hidden="true">03</span><span>Research Experience</span></h2>
 
 * [Beijing Innovation Center of Humanoid Robotics](https://www.x-humanoid.com/): Dec. 2025 – Present
   * Research Intern
@@ -372,11 +384,14 @@ Wanqi Zhou<sup>*</sup>, <strong><u>Shuanghao Bai<sup>*</sup></u></strong>, Danil
 
 </div>
 
-<h2 id="-honors-and-awards">Honors &amp; Awards</h2>
+<h2 id="-honors-and-awards" class="section-heading"><span class="section-number" aria-hidden="true">04</span><span>Honors &amp; Awards</span></h2>
 
-* National Scholarship, 2024
-* Outstanding Undergraduate Thesis of College of Automation, Chongqing University, 2022
-* National Scholarship, 2019
-* Outstanding Student of Chongqing University, 2019
+<ul class="awards-list">
+  <li><time datetime="2025">2025</time><span>Outstanding Graduate Student of Xi’an Jiaotong University</span></li>
+  <li><time datetime="2024">2024</time><span>National Scholarship</span></li>
+  <li><time datetime="2022">2022</time><span>Outstanding Undergraduate Thesis of College of Automation, Chongqing University</span></li>
+  <li><time datetime="2019">2019</time><span>National Scholarship</span></li>
+  <li><time datetime="2019">2019</time><span>Outstanding Student of Chongqing University</span></li>
+</ul>
 
 </div>
